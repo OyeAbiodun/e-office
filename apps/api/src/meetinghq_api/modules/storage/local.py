@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import BinaryIO
 from urllib.parse import quote
 
-
 from meetinghq_api.modules.storage.base import StoredObject
 
 
