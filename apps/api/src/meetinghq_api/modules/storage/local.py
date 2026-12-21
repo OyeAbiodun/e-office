@@ -6,18 +6,12 @@ import hmac
 import os
 import re
 import uuid
-from dataclasses import dataclass
 from pathlib import Path
 from typing import BinaryIO
 from urllib.parse import quote
 
 
-@dataclass(frozen=True)
-class StoredObject:
-    key: str
-    url: str
-    content_type: str
-    size: int
+from meetinghq_api.modules.storage.base import StoredObject
 
 
 def sign_storage_key(key: str, secret: str) -> str:
