@@ -4,10 +4,10 @@ import io
 from pathlib import Path
 
 from httpx import AsyncClient
+from meetinghq_api.modules.storage.local import LocalStorageProvider, sign_storage_key
 
 from meetinghq_api.core.config import get_settings
 from meetinghq_api.main import app
-from meetinghq_api.modules.storage.local import LocalStorageProvider, sign_storage_key
 
 
 async def test_local_storage_uses_opaque_safe_keys(tmp_path: Path) -> None:
