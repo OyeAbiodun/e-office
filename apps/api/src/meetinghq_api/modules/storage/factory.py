@@ -9,7 +9,9 @@ def build_storage_provider(settings: Settings) -> StorageProvider:
     """Build the configured adapter; unsupported providers fail closed."""
     if settings.storage_provider == "local":
         if settings.environment in {"staging", "production"}:
-            raise RuntimeError("Local storage is not permitted outside development and tests")
+            raise RuntimeError(
+                "Local storage is not permitted outside development and tests"
+            )
         return LocalStorageProvider(
             settings.local_storage_path,
             settings.public_storage_url,
