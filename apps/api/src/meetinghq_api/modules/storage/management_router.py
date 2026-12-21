@@ -32,7 +32,9 @@ def require_super_admin(user: User) -> None:
 @router.get("/providers", response_model=list[StorageProviderResponse])
 async def list_providers(session: Session, user: CurrentUser) -> list[StorageProviderConfig]:
     require_super_admin(user)
-    result = await session.scalars(select(StorageProviderConfig).order_by(StorageProviderConfig.name))
+    result = await session.scalars(
+        select(StorageProviderConfig).order_by(StorageProviderConfig.name)
+    )
     return list(result.all())
 
 
@@ -84,7 +86,11 @@ async def test_provider(
     if provider is None:
         raise HTTPException(status_code=404, detail="Storage provider not found")
     if provider.provider_type != StorageProviderType.LOCAL:
-        return {"success": False, "status": "unsupported", "message": "Provider adapter is not installed"}
+        return {
+            "success": False,
+            "status": "unsupported",
+            "message": "Provider adapter is not installed",
+        }
     from meetinghq_api.modules.storage.local import LocalStorageProvider
 
     root = provider.configuration.get("root_path")
@@ -97,4 +103,8 @@ async def test_provider(
         LocalStorageProvider(root, public_url, "health-check-only")
     except (OSError, ValueError) as error:
         return {"success": False, "status": "failed", "message": str(error)}
-    return {"success": True, "status": "configured", "message": "Local provider configuration validated"}
+    return {
+        "success": True,
+        "status": "configured",
+        "message": "Local provider configuration validated",
+    }
