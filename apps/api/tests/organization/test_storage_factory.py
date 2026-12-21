@@ -22,16 +22,11 @@ def test_factory_selects_local_storage_for_development(tmp_path) -> None:
 
 @pytest.mark.parametrize("environment", ["staging", "production"])
 def test_factory_rejects_local_storage_outside_development(environment: str, tmp_path) -> None:
-    settings = Settings(
+    settings = Settings.model_construct(
         environment=environment,
         storage_provider="local",
         local_storage_path=str(tmp_path),
         jwt_secret="test-secret-value-that-is-long-enough",
-        secure_cookies=True,
-        auth_rate_limit_fail_closed=True,
-        web_app_url="https://example.test",
-        api_cors_origins=["https://example.test"],
-        trusted_hosts=["example.test"],
     )
     with pytest.raises(RuntimeError, match="not permitted"):
         build_storage_provider(settings)
