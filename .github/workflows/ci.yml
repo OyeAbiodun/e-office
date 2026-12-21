@@ -2,7 +2,7 @@ name: Continuous Integration
 
 on:
   push:
-    branches: [main]
+    branches: [main, MHQ, 'feature/**']
   pull_request:
   workflow_dispatch:
 
@@ -83,7 +83,7 @@ jobs:
   e2e:
     name: Meeting lifecycle acceptance
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     needs: [backend, frontend]
     services:
       postgres:
@@ -155,7 +155,7 @@ jobs:
         working-directory: apps/web
         run: |
           npx playwright install --with-deps chromium
-          npm run test:e2e -- --project=chromium
+          npm run test:e2e -- --project=chromium --project=mobile
 
   containers:
     name: Container configuration
