@@ -1,6 +1,7 @@
 """Storage factory and local adapter security regression tests."""
 
 import io
+import secrets
 
 import pytest
 
@@ -14,7 +15,7 @@ def test_factory_selects_local_storage_for_development(tmp_path) -> None:
         environment="local",
         storage_provider="local",
         local_storage_path=str(tmp_path),
-        jwt_secret="test-secret-value-that-is-long-enough",
+        jwt_secret=secrets.token_urlsafe(32),
     )
     provider = build_storage_provider(settings)
     assert isinstance(provider, LocalStorageProvider)
@@ -26,7 +27,7 @@ def test_factory_rejects_local_storage_outside_development(environment: str, tmp
         environment=environment,
         storage_provider="local",
         local_storage_path=str(tmp_path),
-        jwt_secret="test-secret-value-that-is-long-enough",
+        jwt_secret=secrets.token_urlsafe(32),
     )
     with pytest.raises(RuntimeError, match="not permitted"):
         build_storage_provider(settings)
@@ -36,7 +37,7 @@ def test_factory_fails_closed_for_unimplemented_provider() -> None:
     settings = Settings(
         environment="local",
         storage_provider="s3",
-        jwt_secret="test-secret-value-that-is-long-enough",
+        jwt_secret=secrets.token_urlsafe(32),
     )
     with pytest.raises(RuntimeError, match="no validated adapter"):
         build_storage_provider(settings)
