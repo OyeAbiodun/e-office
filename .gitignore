@@ -22,7 +22,10 @@ dist/
 *.db
 *.sqlite
 *.sqlite3
-storage/
+/storage/
+/apps/api/storage/
+!apps/api/src/meetinghq_api/modules/storage/
+!apps/api/src/meetinghq_api/modules/storage/**
 *.log
 apps/api/alembic-upgrade.*
 infrastructure/backups/
