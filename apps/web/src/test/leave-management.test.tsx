@@ -287,16 +287,16 @@ test('My Leave explains balances and uses backend working-day preview', async ()
   expect(screen.getByText('days available')).toBeVisible()
   fireEvent.click(screen.getByRole('button', { name: /request leave/i }))
   fireEvent.change(screen.getByLabelText('Start date'), {
-    target: { value: '2026-10-12' },
+    target: { value: '2099-10-12' },
   })
   fireEvent.change(screen.getByLabelText('End date'), {
-    target: { value: '2026-10-14' },
+    target: { value: '2099-10-14' },
   })
 
   expect(await screen.findByText('2 days')).toBeVisible()
   expect(mocks.preview).toHaveBeenCalledWith({
-    start_date: '2026-10-12',
-    end_date: '2026-10-14',
+    start_date: '2099-10-12',
+    end_date: '2099-10-14',
     half_day: false,
   })
 })
@@ -306,10 +306,10 @@ test('submits a valid leave request after preview', async () => {
   await screen.findByRole('heading', { name: 'My Leave' })
   fireEvent.click(screen.getByRole('button', { name: /request leave/i }))
   fireEvent.change(screen.getByLabelText('Start date'), {
-    target: { value: '2026-10-12' },
+    target: { value: '2099-10-12' },
   })
   fireEvent.change(screen.getByLabelText('End date'), {
-    target: { value: '2026-10-14' },
+    target: { value: '2099-10-14' },
   })
   await screen.findByText('2 days')
   await act(async () => {
@@ -331,10 +331,10 @@ test('blocks requests that exceed the available balance with a clear explanation
   await screen.findByRole('heading', { name: 'My Leave' })
   fireEvent.click(screen.getByRole('button', { name: /request leave/i }))
   fireEvent.change(screen.getByLabelText('Start date'), {
-    target: { value: '2026-10-12' },
+    target: { value: '2099-10-12' },
   })
   fireEvent.change(screen.getByLabelText('End date'), {
-    target: { value: '2026-10-29' },
+    target: { value: '2099-10-29' },
   })
 
   expect(await screen.findByRole('alert')).toHaveTextContent(
@@ -349,10 +349,10 @@ test('enforces required supporting documents before submission', async () => {
   await screen.findByRole('heading', { name: 'My Leave' })
   fireEvent.click(screen.getByRole('button', { name: /request leave/i }))
   fireEvent.change(screen.getByLabelText('Start date'), {
-    target: { value: '2026-10-12' },
+    target: { value: '2099-10-12' },
   })
   fireEvent.change(screen.getByLabelText('End date'), {
-    target: { value: '2026-10-14' },
+    target: { value: '2099-10-14' },
   })
 
   expect(
